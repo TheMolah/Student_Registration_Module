@@ -45,3 +45,4 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <?php require __DIR__ . '/../src/views/student_form.php'; ?>
 </body>
 </html>
+<p><a href="index.php">Back to list</a></p>
