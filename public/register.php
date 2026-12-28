@@ -29,20 +29,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 ?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Register Student</title>
-</head>
-<body>
-    <h1>Register a student</h1>
-
-    <?php if (isset($_GET['success'])): ?>
-        <p style="color: green;">Student registered successfully.</p>
-    <?php endif; ?>
-
-    <?php require __DIR__ . '/../src/views/student_form.php'; ?>
-</body>
-</html>
-<p><a href="index.php">Back to list</a></p>
+<?php $title = 'Register Student'; require __DIR__ . '/../src/views/header.php'; ?>
+<h1>Register a student</h1>
+<a href="index.php">Back to list</a>
+<?php if (isset($_GET['success'])): ?>
+    <p class="success">Student registered successfully.</p>
+<?php endif; ?>
+<div class="sheet"><?php require __DIR__ . '/../src/views/student_form.php'; ?></div>
+<?php require __DIR__ . '/../src/views/footer.php'; ?>

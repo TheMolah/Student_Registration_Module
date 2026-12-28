@@ -21,19 +21,14 @@ $details = [
     'Email'            => $student['email'] ?? 'Not provided',
 ];
 ?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Student Details</title>
-</head>
-<body>
-    <h1>Student details</h1>
-
+<?php $title = 'Student Details'; require __DIR__ . '/../src/views/header.php'; ?>
+<h1>Student details</h1>
+<a href="index.php">Back to list</a>
+<dl class="sheet">
     <?php foreach ($details as $label => $value): ?>
-        <p><strong><?= $label ?>:</strong> <?= e($value) ?></p>
+        <dt><?= $label ?></dt>
+        <dd><?= e($value) ?></dd>
     <?php endforeach; ?>
-    <p><a href="edit.php?id=<?= (int) $student['id'] ?>">Edit</a></p>
-    <p><a href="index.php">Back to list</a></p>
-</body>
-</html>
+</dl>
+<a class="button" href="edit.php?id=<?= (int) $student['id'] ?>">Edit student</a>
+<?php require __DIR__ . '/../src/views/footer.php'; ?>

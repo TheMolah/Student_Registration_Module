@@ -35,16 +35,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 ?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Edit Student</title>
-</head>
-<body>
-    <h1>Edit student</h1>
-    <p><a href="view.php?id=<?= $id ?>">Cancel</a></p>
-
-    <?php require __DIR__ . '/../src/views/student_form.php'; ?>
-</body>
-</html>
+<?php $title = 'Edit Student'; require __DIR__ . '/../src/views/header.php'; ?>
+<h1>Edit student</h1>
+<a href="view.php?id=<?= $id ?>">Cancel</a>
+<div class="sheet"><?php require __DIR__ . '/../src/views/student_form.php'; ?></div>
+<?php require __DIR__ . '/../src/views/footer.php'; ?>

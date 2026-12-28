@@ -1,0 +1,40 @@
+/* Colours are stored once, so they're easy to change. */
+:root {
+    --green: #1f4d3f;   /* header and buttons */
+    --ink: #1c2730;     /* text */
+    --paper: #f3f6f5;   /* page background */
+    --line: #cfdcd7;    /* ruled lines */
+    --yellow: #f2c14e;  /* highlight */
+    --red: #a92f2f;     /* errors */
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink);
+       font: 16px/1.6 "Segoe UI", Arial, sans-serif; }
+
+/* Header and main area */
+header { background: var(--green); border-bottom: 5px solid var(--yellow); padding: 16px; }
+header a { display: block; max-width: 820px; margin: auto; color: #fff;
+           font: bold 1.3rem Georgia, serif; text-decoration: none; }
+main { max-width: 820px; margin: 32px auto; padding: 0 16px; }
+h1 { font-family: Georgia, serif; margin-bottom: 12px; }
+a { color: var(--green); }
+
+/* The white sheet holding tables, forms and details */
+.sheet { background: #fff; border: 1px solid var(--line); border-radius: 6px;
+         padding: 20px; margin-top: 20px; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 12px 8px; border-bottom: 1px solid var(--line); }
+tbody tr:hover { background: #fdf6e1; }
+dt { font-size: .9rem; color: #5b6b66; }
+dd { margin: 0 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+
+/* Form */
+input { width: 100%; padding: 10px; font: inherit;
+        border: 1px solid #8fa59d; border-radius: 4px; }
+.error { display: block; color: var(--red); }
+button, .button { display: inline-block; background: var(--green); color: #fff;
+    border: 0; border-radius: 4px; padding: 10px 18px; font: inherit;
+    text-decoration: none; cursor: pointer; }
+/* Shows keyboard users where they are */
+:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+.success { background: #dff1e6; border-left: 5px solid var(--green); padding: 12px; }

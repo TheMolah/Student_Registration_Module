@@ -18,7 +18,7 @@
             <input type="<?= $type ?>" id="<?= $name ?>" name="<?= $name ?>"
                    value="<?= e($old[$name] ?? '') ?>">
             <?php if (isset($errors[$name])): ?>
-                <span style="color: red;"><?= e($errors[$name]) ?></span>
+                <span class="error"><?= e($errors[$name]) ?></span>
             <?php endif; ?>
         </p>
     <?php endforeach; ?>
