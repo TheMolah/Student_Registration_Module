@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- bootstrap loads your classes before the tests run -->
+<phpunit bootstrap="vendor/autoload.php" colors="true">
+    <testsuites>
+        <!-- Run every file in "tests" whose name ends in Test.php -->
+        <testsuite name="All tests">
+            <directory>tests</directory>
+        </testsuite>
+    </testsuites>
+</phpunit>
