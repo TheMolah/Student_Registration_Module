@@ -35,4 +35,8 @@ class InMemoryStudentRepository implements StudentRepositoryInterface
     {
         return array_values($this->students);
     }
-}
+    public function update(int $id, array $student): void
+    {
+        $this->students[$id] = ['id' => $id] + $student;
+    }
+    }

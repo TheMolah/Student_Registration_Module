@@ -33,7 +33,7 @@ $details = [
     <?php foreach ($details as $label => $value): ?>
         <p><strong><?= $label ?>:</strong> <?= e($value) ?></p>
     <?php endforeach; ?>
-
+    <p><a href="edit.php?id=<?= (int) $student['id'] ?>">Edit</a></p>
     <p><a href="index.php">Back to list</a></p>
 </body>
 </html>

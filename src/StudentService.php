@@ -17,20 +17,37 @@ class StudentService
     // Returns the new student's id.
     public function register(array $input): int
     {
+        return $this->repository->save($this->check($input));
+    }
+
+    public function update(int $id, array $input): void
+    {
+        if ($this->repository->findById($id) === null) {
+            throw new StudentNotFoundException('Student not found.');
+        }
+
+        $this->repository->update($id, $this->check($input, $id));
+    }
+
+    // Validates and cleans input. $currentId is the student being edited.
+    private function check(array $input, ?int $currentId = null): array
+    {
         $errors = $this->validator->validate($input);
         if ($errors !== []) {
             throw new ValidationException($errors);
         }
 
         $student = $this->clean($input);
+        $owner = $this->repository->findByAdmissionNumber($student['admission_number']);
 
-        if ($this->repository->findByAdmissionNumber($student['admission_number']) !== null) {
+        // It's a duplicate only if the number belongs to someone else.
+        if ($owner !== null && (int) $owner['id'] !== $currentId) {
             throw new DuplicateAdmissionNumberException(
                 'This admission number is already registered.'
             );
         }
 
-        return $this->repository->save($student);
+        return $student;
     }
 
     // Keeps only the expected fields and removes extra spaces.

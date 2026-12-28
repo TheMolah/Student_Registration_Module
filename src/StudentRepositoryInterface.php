@@ -13,4 +13,6 @@ interface StudentRepositoryInterface
 
     // Returns every student.
     public function findAll(): array;
-}
+        // Changes an existing student's details.
+    public function update(int $id, array $student): void;
+    }

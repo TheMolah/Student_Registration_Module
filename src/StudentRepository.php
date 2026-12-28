@@ -62,4 +62,27 @@ class StudentRepository implements StudentRepositoryInterface
             ->query('SELECT * FROM students ORDER BY last_name, first_name')
             ->fetchAll();
     }
-}
+    public function update(int $id, array $student): void
+    {
+        $statement = $this->pdo->prepare(
+            'UPDATE students SET
+                admission_number = :admission_number,
+                first_name = :first_name,
+                last_name = :last_name,
+                date_of_birth = :date_of_birth,
+                class_name = :class_name,
+                email = :email
+             WHERE id = :id' // WHERE limits the change to one student
+        );
+
+        $statement->execute([
+            'id'               => $id,
+            'admission_number' => $student['admission_number'],
+            'first_name'       => $student['first_name'],
+            'last_name'        => $student['last_name'],
+            'date_of_birth'    => $student['date_of_birth'],
+            'class_name'       => $student['class_name'],
+            'email'            => ($student['email'] ?? '') ?: null,
+        ]);
+    }
+    }
