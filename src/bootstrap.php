@@ -2,6 +2,16 @@
 // Shared setup used by every page.
 require __DIR__ . '/../vendor/autoload.php';
 
+// Never show technical error details to visitors.
+ini_set('display_errors', '0');
+
+// Runs for any error that a page didn't catch itself.
+set_exception_handler(function (Throwable $error): void {
+    error_log((string) $error); // full details, for the developer
+    http_response_code(500);    // "something went wrong on the server"
+    echo 'Sorry, something went wrong. Please try again later.';
+});
+
 // A session remembers information between page visits.
 session_start();
 

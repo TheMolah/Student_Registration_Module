@@ -2,6 +2,8 @@
 namespace App;
 
 use PDO;
+use PDOException;
+use PDOStatement;
 
 // Stores and fetches students using MySQL.
 class StudentRepository implements StudentRepositoryInterface
@@ -24,7 +26,7 @@ class StudentRepository implements StudentRepositoryInterface
                  :date_of_birth, :class_name, :email)'
         );
 
-        $statement->execute([
+        $this->run($statement, [            
             'admission_number' => $student['admission_number'],
             'first_name'       => $student['first_name'],
             'last_name'        => $student['last_name'],
@@ -75,7 +77,7 @@ class StudentRepository implements StudentRepositoryInterface
              WHERE id = :id' // WHERE limits the change to one student
         );
 
-        $statement->execute([
+        $this->run($statement, [
             'id'               => $id,
             'admission_number' => $student['admission_number'],
             'first_name'       => $student['first_name'],
@@ -84,5 +86,20 @@ class StudentRepository implements StudentRepositoryInterface
             'class_name'       => $student['class_name'],
             'email'            => ($student['email'] ?? '') ?: null,
         ]);
+    }
+        // Runs a save or update, translating MySQL's duplicate error.
+    private function run(PDOStatement $statement, array $values): void
+    {
+        try {
+            $statement->execute($values);
+        } catch (PDOException $error) {
+            // 1062 is MySQL's code for "duplicate entry".
+            if (($error->errorInfo[1] ?? null) === 1062) {
+                throw new DuplicateAdmissionNumberException(
+                    'This admission number is already registered.'
+                );
+            }
+            throw $error; // anything else goes to the global handler
+        }
     }
     }
